@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow – Productivity Dashboard</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo"></div>
+      <div class="brand-name">TaskFlow</div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button data-view="tasks" class="active">
+        <span>Tasks</span>
+        <span class="hotkey">⌘2</span>
+      </button>
+      <button data-view="calendar">
+        <span>Calendar</span>
+        <span class="hotkey">⌘3</span>
+      </button>
+      <button data-view="pomodoro">
+        <span>Pomodoro</span>
+        <span class="hotkey">⌘4</span>
+      </button>
+      <button data-view="analytics">
+        <span>Analytics</span>
+        <span class="hotkey">⌘5</span>
+      </button>
+      <button data-view="notifications">
+        <span>Notifications</span>
+        <span class="hotkey">⌘6</span>
+      </button>
+      <button data-view="settings">
+        <span>Settings</span>
+        <span class="hotkey">⌘7</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-card">
+      <div class="sidebar-stat">
+        <span>Streak</span>
+        <b id="streakLabel">0 days</b>
+      </div>
+      <div class="sidebar-stat">
+        <span>Pomodoros</span>
+        <b id="pomodoroCountLabel">0</b>
+      </div>
+      <div class="sidebar-stat">
+        <span>Theme</span>
+        <b id="themeLabel">Dark</b>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      Keyboard shortcuts:
+      N – new task, 
+      T – toggle timer,
+       / – search, 
+       Esc – blur.
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="search" data-views="tasks">
+        <span class="icon">⌕</span>
+        <input id="searchInput" placeholder="Search tasks, deadlines, priorities..." />
+      </div>
+      <div class="actions">
+        <button class="ghost" id="themeToggle">Theme</button>
+        <button class="primary" id="newTaskButton" data-views="tasks">+ New Task</button>
+      </div>
+    </div>
+
+    <section class="grid overview-grid" id="overviewCards" data-views="tasks"></section>
+
+    <section class="grid layout-main">
+      <div class="card section" data-views="tasks">
+        <div class="section-header">
+          <div>
+            <h2>Task Board</h2>
+            <div class="section-subtitle">To Do · In Progress · Completed</div>
+          </div>
+          <div class="chip-row" id="statusFilters"></div>
+        </div>
+        <div class="section-header">
+          <div class="chip-row" id="sortFilters"></div>
+          <button class="small-btn" id="exportButton">Export CSV</button>
+        </div>
+        <div class="task-list" id="taskList"></div>
+      </div>
+
+      <div class="card section timer" data-views="tasks pomodoro">
+        <div class="section-header">
+          <div>
+            <h2>Pomodoro Timer</h2>
+            <div class="timer-mode-label" id="sessionLabel">Session 0 · work</div>
+          </div>
+        </div>
+        <div class="timer-ring" id="timerRing">
+          <div class="timer-ring-inner">
+            <div class="timer-time" id="timerDisplay">25:00</div>
+          </div>
+        </div>
+        <div class="timer-row">
+          <button class="ghost" id="startPauseButton">Start</button>
+          <button class="ghost" id="resetTimerButton">Reset</button>
+          <button class="ghost" id="soundToggleButton">Sound</button>
+        </div>
+        <div class="timer-row">
+          <label>
+            Work
+            <input type="number" id="workInput" min="1" max="90" value="25">
+          </label>
+          <label>
+            Break
+            <input type="number" id="breakInput" min="1" max="30" value="5">
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid split">
+      <div class="card section" data-views="calendar">
+        <div class="calendar-header-top">
+          <h2>Calendar</h2>
+          <div>
+            <button class="small-btn" id="prevMonthButton">←</button>
+            <button class="small-btn" id="nextMonthButton">→</button>
+          </div>
+        </div>
+        <div class="calendar-header-bottom">
+          <span id="monthLabel"></span>
+          <span id="todayLabel"></span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+
+      <div class="card section" data-views="tasks">
+        <div class="section-header">
+          <div>
+            <h2>Notifications</h2>
+            <div class="section-subtitle">Deadlines and Pomodoro alerts</div>
+          </div>
+        </div>
+        <div class="notifications-list" id="notificationsList"></div>
+      </div>
+    </section>
+
+    <section class="grid charts">
+      <div class="card section" data-views="analytics">
+        <div class="section-header">
+          <div>
+            <h2>Analytics</h2>
+            <div class="section-subtitle">Completion and session stats</div>
+          </div>
+        </div>
+        <div class="analytics-grid" id="analyticsCards"></div>
+      </div>
+      <div class="card section" data-views="analytics">
+        <div class="section-header">
+          <div>
+            <h2>Weekly Overview</h2>
+            <div class="section-subtitle">Completed tasks / day</div>
+          </div>
+        </div>
+        <div class="bars" id="weeklyBars"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
